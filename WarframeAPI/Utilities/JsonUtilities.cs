@@ -7,15 +7,16 @@ namespace WarframeAPI.Utilities
     {
         public static JsonElement? GetPropertyJson(this JsonDocument jsonDocument, string propertyName)
         {
-            JsonElement.ObjectEnumerator jsonEnumerator = jsonDocument.RootElement.EnumerateObject();
-
-            while (jsonEnumerator.MoveNext())
+            if (jsonDocument.RootElement.TryGetProperty(propertyName, out JsonElement element))
             {
-                JsonProperty jsonProperty = jsonEnumerator.Current;
+                return element;
+            }
 
-                if (jsonProperty.Name.StartsWith(propertyName, StringComparison.OrdinalIgnoreCase))
+            foreach (var property in jsonDocument.RootElement.EnumerateObject())
+            {
+                if (string.Equals(property.Name, propertyName, StringComparison.OrdinalIgnoreCase))
                 {
-                    return jsonProperty.Value;
+                    return property.Value;
                 }
             }
 

@@ -2,13 +2,11 @@
 
   <PropertyGroup>
     <OutputType>Library</OutputType>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <ApplicationIcon />
     <StartupObject />
     <AssemblyName>WarframeAPI</AssemblyName>
-    <RootNamespace>Net</RootNamespace>
+    <RootNamespace>WarframeAPI</RootNamespace>
   </PropertyGroup>
-
-  <Import Project="..\WarframeAPI\WarframeAPI.projitems" Label="Shared" />
 
 </Project>

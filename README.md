@@ -1,27 +1,11 @@
-[![commit-activity]][commit-url]
-![repo-size]
-![downloads-shield]
-![followers]
-[![paypal-donate]][paypal-url]
-[![forks-shield]][forks-url]
-[![stars-shield]][stars-url]
-[![issues-shield]][issues-url]
-[![license-shield]][license-url]
+[![Build Status](https://github.com/iwan0129/WarframeAPI/actions/workflows/ci.yml/badge.svg)](https://github.com/iwan0129/WarframeAPI/actions)
 
-
-<!-- PROJECT LOGO -->
 <br />
 <p align="center">
-  <!--
-  <a href="https://github.com/iwan0129/WarframeAPI">
-    <img src="images/logo.png" alt="Logo" width="80" height="80">
-  </a>
-  -->
-  
   <h3 align="center">Warframe API</h3>
 
   <p align="center">
-    Warframe API Reader
+    A modern, high-performance C# library for interacting with the Warframe API.
     <br />
     <a href="https://github.com/iwan0129/WarframeAPI"><strong>Explore the docs »</strong></a>
     <br />
@@ -34,15 +18,14 @@
   </p>
 </p>
 
-
 ## Table of Contents
 
 * [About the Project](#about-the-project)
-  * [Built With](#built-with)
+* [Key Features](#key-features)
+* [Codebase Documentation](#codebase-documentation)
 * [Getting Started](#getting-started)
-  <!--* [Prerequisites](#prerequisites)-->
-  * [Installation](#installation)
 * [Usage](#usage)
+* [Continuous Integration](#continuous-integration)
 * [Roadmap](#roadmap)
 * [Contributing](#contributing)
 * [License](#license)
@@ -51,29 +34,100 @@
 
 ## About The Project
 
-<!-- [![Product Name Screen Shot][product-screenshot]](https://example.com) -->
+Warframe API is a lightweight and robust .NET 10 library designed to provide easy access to Warframe's game data. It handles the complexities of the API, such as non-standard date formats and deep JSON structures, providing a clean and type-safe interface for developers.
 
 ### Built With
-C# 9.0<br>
+* [C# 14.0](https://learn.microsoft.com/en-us/dotnet/csharp/)
+* [.NET 10](https://dotnet.microsoft.com/)
+* [System.Text.Json](https://learn.microsoft.com/en-us/dotnet/api/system.text.json)
+
+## Key Features
+
+* ✅ **Modern Architecture**: Interface-driven design for easy Dependency Injection.
+* ✅ **Immutable Models**: Uses C# `record` types for all data models.
+* ✅ **Robust Date Handling**: Custom converters for extreme API dates.
+* ✅ **High Testability**: Fully unit-testable via mocked HTTP handlers.
+* ✅ **Lightweight**: Minimal dependencies and high performance.
+
+## Codebase Documentation
+
+The project is designed with modern software engineering principles in mind, focusing on maintainability and testability.
+
+### Architecture
+
+The library utilizes an interface-driven architecture to decouple the API logic from its consumers.
+
+* **`IWarframeAPI`**: The core contract defining all available API operations. This allows consumers to depend on an abstraction rather than a concrete implementation, facilitating easier unit testing and Dependency Injection.
+* **`WarframeApiClient`**: The primary implementation of `IWarframeAPI`. It manages HTTP communication, handles JSON deserialization, and implements error handling logic.
+* **`API` (Legacy Wrapper)**: To maintain backward compatibility, a static `API` class is provided, which acts as a thin wrapper around the `WarframeApiClient`.
+
+### Data Models
+
+All data models in the library are implemented as **C# `record` types**. This approach provides several benefits:
+* **Immutability**: Once a model is created, its state cannot be changed, preventing accidental side effects.
+* **Conciseness**: Reduces boilerplate code for constructors and properties.
+* **Value-based Equality**: Simplifies comparisons between model instances.
+
+### Error Handling & Utilities
+
+* **`WarframeApiException`**: A custom exception type used to provide granular information about API-related failures.
+* **`WarframeDateTimeConverter`**: A specialized `JsonConverter` that handles the unique and sometimes extreme date formats returned by the Warframe API, preventing deserialization errors.
 
 ## Getting Started
 
 ### Prerequisites
-* NET 5 or NET Framework 4.7.2<br>
-* System.Text.Json
+
+* [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+* A compatible IDE (e.g., Visual Studio 2022, VS Code, JetBrains Rider)
 
 ### Installation
 
-Clone the repo
+Clone the repository:
+
 ```sh
 git clone https://github.com/iwan0129/WarframeAPI.git
 ```
 
+### Building the Project
+
+The project uses the modern `.slnx` solution format. You can build the solution using the .NET CLI:
+
+```sh
+dotnet build WarframeAPI.slnx
+```
+
 ## Usage
 
-Build the desired target(Net or Net Framework dll).<br>
-Include the built dll in your project.<br>
-Check the code for usage example.
+Here is a quick example of how to use the library:
+
+```csharp
+using WarframeAPI;
+using WarframeAPI.GameData;
+
+// Using the client directly (recommended for DI)
+var client = new WarframeApiClient();
+var warframe = await client.Read<Warframe>();
+
+Console.WriteLine($"Warframe: {warframe.Name}");
+
+// Using the legacy static wrapper
+var news = await API.Read<News[]>();
+foreach (var item in news)
+{
+    Console.WriteLine($"- {item.Message}");
+}
+```
+
+## Continuous Integration
+
+We use **GitHub Actions** to ensure the stability and quality of the codebase. Every push and pull request triggers an automated workflow that:
+
+1.  Sets up the .NET 10 environment.
+2.  Restores all project dependencies.
+3.  Builds the solution in `Release` mode.
+4.  Executes the full suite of unit tests.
+
+You can view the current build status in the [Actions tab](https://github.com/iwan0129/WarframeAPI/actions).
 
 ## Roadmap
 
@@ -98,25 +152,6 @@ Distributed under the GPL-3.0 License. See `LICENSE` for more information.
 uzunow0129@gmail.com
 
 ## Acknowledgements
-* [Img Shields](https://shields.io)
+
 * [Choose an Open Source License](https://choosealicense.com)
 * [GitHub Pages](https://pages.github.com)
-
-
-[contributors-shield]: https://img.shields.io/github/contributors/iwan0129/WarframeAPI.svg?style=for-the-badge
-[contributors-url]: https://github.com/iwan0129/WarframeAPI/graphs/contributors
-[forks-shield]: https://img.shields.io/github/forks/iwan0129/WarframeAPI.svg?style=for-the-badge
-[forks-url]: https://github.com/iwan0129/WarframeAPI/network/members
-[stars-shield]: https://img.shields.io/github/stars/iwan0129/WarframeAPI.svg?style=for-the-badge
-[stars-url]: https://github.com/iwan0129/WarframeAPI/stargazers
-[issues-shield]: https://img.shields.io/github/issues/iwan0129/WarframeAPI.svg?style=for-the-badge
-[issues-url]: https://github.com/iwan0129/WarframeAPI/issues
-[license-shield]: https://img.shields.io/github/license/iwan0129/WarframeAPI.svg?style=for-the-badge
-[license-url]: https://github.com/iwan0129/WarframeAPI/blob/master/LICENSE
-[repo-size]: https://img.shields.io/github/repo-size/iwan0129/WarframeAPI.svg?label=repository%20size&style=for-the-badge
-[commit-activity]: https://img.shields.io/github/commit-activity/m/iwan0129/WarframeAPI.svg?style=for-the-badge
-[commit-url]: https://github.com/iwan0129/WarframeAPI/commits/master
-[followers]: https://img.shields.io/github/followers/iwan0129?style=for-the-badge
-[paypal-url]: https://paypal.me/iwan0129?locale.x=en_US
-[paypal-donate]: https://img.shields.io/badge/donate-PayPal-104098.svg?style=for-the-badge&logo=PayPal
-[downloads-shield]: https://img.shields.io/github/downloads/iwan0129/WarframeAPI/total.svg?style=for-the-badge

@@ -1,17 +1,11 @@
 ﻿namespace WarframeAPI.GameData
 {
-    public class SyndicateJob
-    {
-        public string Id { get; set; }
-
-        public string[] RewardPool { get; set; }
-
-        public string Type { get; set; }
-
-        public int[] EnemyLevels { get; set; }
-
-        public int[] StandingStages { get; set; }
-
-        public int MinMR { get; set; }
-    }
+    public record SyndicateJob(
+        string Id,
+        string[] RewardPool,
+        string Type,
+        int[] EnemyLevels,
+        int[] StandingStages,
+        int MinMR
+    );
 }

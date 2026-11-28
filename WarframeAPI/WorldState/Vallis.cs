@@ -2,12 +2,13 @@
 
 namespace WarframeAPI.WorldState
 {
-    public class Vallis : WorldBase
-    {
-        public bool IsWarm { get; set; }
-
-        public string State { get; set; }
-
-        public string ShortString { get; set; }
-    }
+    public record Vallis(
+        string Id,
+        System.DateTime Activation,
+        System.DateTime Expiry,
+        string TimeLeft,
+        bool IsWarm,
+        string State,
+        string ShortString
+    ) : WorldBase(Id, Activation, Expiry, TimeLeft);
 }

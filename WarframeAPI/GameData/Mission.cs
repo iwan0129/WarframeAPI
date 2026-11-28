@@ -1,11 +1,8 @@
 ﻿namespace WarframeAPI.GameData
 {
-    public class Mission
-    {
-        public string Node { get; set; }
-
-        public string Faction { get; set; }
-
-        public string Type { get; set; }
-    }
+    public record Mission(
+        string Node,
+        string Faction,
+        string Type
+    );
 }

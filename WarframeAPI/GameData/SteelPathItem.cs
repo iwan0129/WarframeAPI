@@ -1,9 +1,7 @@
 ﻿namespace WarframeAPI.GameData
 {
-    public class SteelPathItem
-    {
-        public string Name { get; set; }
-
-        public int Cost { get; set; }
-    }
+    public record SteelPathItem(
+        string Name,
+        int Cost
+    );
 }

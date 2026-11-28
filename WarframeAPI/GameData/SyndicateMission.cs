@@ -1,24 +1,16 @@
 ﻿using System;
 using WarframeAPI.GameData;
 
-namespace WarframeAPI.GameEvents
+namespace WarframeAPI.GameData
 {
-    public class SyndicateMission
-    {
-        public string Id { get; set; }
-
-        public DateTime Activation { get; set; }
-
-        public string StartString { get; set; }
-
-        public DateTime Expiry { get; set; }
-
-        public bool Active { get; set; }
-
-        public string Syndicate { get; set; }
-
-        public string[] Nodes { get; set; }
-
-        public SyndicateJob[] Jobs { get; set; }
-    }
+    public record SyndicateMission(
+        string Id,
+        DateTime Activation,
+        string StartString,
+        DateTime Expiry,
+        bool Active,
+        string Syndicate,
+        string[] Nodes,
+        SyndicateJob[] Jobs
+    );
 }
