@@ -1,13 +1,9 @@
 ﻿namespace WarframeAPI.GameData
 {
-    public class MissionVariant
-    {
-        public string MissionType { get; set; }
-
-        public string Modifier { get; set; }
-
-        public string ModifierDescription { get; set; }
-
-        public string Node { get; set; }
-    }
+    public record MissionVariant(
+        string MissionType,
+        string Modifier,
+        string ModifierDescription,
+        string Node
+    );
 }

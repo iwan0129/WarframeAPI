@@ -2,8 +2,11 @@
 
 namespace WarframeAPI.WorldState
 {
-    public class Cambion : WorldBase
-    {
-        public bool Active { get; set; }
-    }
+    public record Cambion(
+        string Id,
+        System.DateTime Activation,
+        System.DateTime Expiry,
+        string TimeLeft,
+        bool Active
+    ) : WorldBase(Id, Activation, Expiry, TimeLeft);
 }

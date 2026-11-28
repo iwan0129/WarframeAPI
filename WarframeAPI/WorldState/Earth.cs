@@ -2,10 +2,12 @@
 
 namespace WarframeAPI.WorldState
 {
-    public class Earth : WorldBase
-    {
-        public bool IsDay { get; set; }
-
-        public string State { get; set; }
-    }
+    public record Earth(
+        string Id,
+        System.DateTime Activation,
+        System.DateTime Expiry,
+        string TimeLeft,
+        bool IsDay,
+        string State
+    ) : WorldBase(Id, Activation, Expiry, TimeLeft);
 }

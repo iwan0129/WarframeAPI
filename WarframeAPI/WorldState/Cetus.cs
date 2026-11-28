@@ -2,14 +2,14 @@
 
 namespace WarframeAPI.WorldState
 {
-    public class Cetus : WorldBase
-    {
-        public bool IsDay { get; set; }
-
-        public string State { get; set; }
-
-        public bool IsCetus { get; set; }
-
-        public string ShortString { get; set; }
-    }
+    public record Cetus(
+        string Id,
+        System.DateTime Activation,
+        System.DateTime Expiry,
+        string TimeLeft,
+        bool IsDay,
+        string State,
+        bool IsCetus,
+        string ShortString
+    ) : WorldBase(Id, Activation, Expiry, TimeLeft);
 }

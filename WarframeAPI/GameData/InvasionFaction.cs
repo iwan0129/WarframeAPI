@@ -1,11 +1,8 @@
 ﻿namespace WarframeAPI.GameData
 {
-    public class InvasionFaction
-    {
-        public string Faction { get; set; }
-
-        public string FactionKey { get; set; }
-
-        public InvasionReward Reward { get; set; }
-    }
+    public record InvasionFaction(
+        string Faction,
+        string FactionKey,
+        InvasionReward Reward
+    );
 }
